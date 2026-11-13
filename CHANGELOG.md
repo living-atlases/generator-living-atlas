@@ -1,3 +1,10 @@
+<a name="v1.9.17"></a>
+
+## v1.9.17 - 2026-11-13
+
+- fix(branding): a vite branding keeps its `npm run build:bs5` when the generator bakes `BASE_BRANDING_URL` into the build scripts. The generator rewrote the build script to the two vite passes only, dropping base-branding's trailing `npm run build:bs5`, so the Bootstrap 5 templates (`<branding>/bs5/*.mustache`) were never produced in docker deploys and every ala-bootstrap5 app pointed at that branding rendered with no CSS. The same URL is now baked into `build:bs5` too.
+- fix(inventory): `[alerts-service:vars]` runs alerts 5.2.5 and later on java 17. It hardcoded `use_openjdk17 = false` and left java 11 open ended, so a portal pinning alerts 5.2.5 or newer got a java 11 VM and the service died at startup with `UnsupportedClassVersionError`. The toolkit has said `alerts >= 5.2.5` needs java 17 since 2026-11-06 and lints projects against it: of the eighteen services with a java 17 rule, alerts was the only one whose block ignored it.
+
 <a name="v1.9.16"></a>
 
 ## v1.9.16 - 2026-10-28
