@@ -1,3 +1,9 @@
+<a name="v1.9.18"></a>
+
+## v1.9.18 - 2026-12-10
+
+- feat(inventory): a portal that enables biocollect after its first run gets the `biocollect_client_id` and `ecodata_client_id` OIDC clients in its local passwords file. Client ids were only generated together with a new passwords file, so a portal that turned biocollect on later had none and CAS could not register them. `ecodata_base_url` is now also set next to `biocollect_base_url`, outside the `[ecodata:vars]` group.
+
 <a name="v1.9.17"></a>
 
 ## v1.9.17 - 2026-11-13
