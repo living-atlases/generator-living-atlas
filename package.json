@@ -24,7 +24,7 @@
   ],
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@yeoman/adapter": "^2.1.1",
+    "@yeoman/adapter": "^4.0.3",
     "eslint": "^10.1.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-config-xo": "^0.25.0",
@@ -34,7 +34,7 @@
     "lint-staged": "^11.1.2",
     "prettier": "^3.8.1",
     "yeoman-assert": "^3.1.1",
-    "yeoman-environment": "^4.4.3",
+    "yeoman-environment": "^6.3.0",
     "yeoman-test": "^11.2.0"
   },
   "engines": {
@@ -54,6 +54,9 @@
     "uuid": "^11.1.0",
     "yeoman-generator": "^10.3.1",
     "yosay": "^3.0.0"
+  },
+  "overrides": {
+    "tar": "^8.0.2"
   },
   "jest": {
     "testEnvironment": "node",
