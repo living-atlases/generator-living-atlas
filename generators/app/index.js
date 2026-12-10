@@ -407,7 +407,7 @@ function generateBranding(conf, brandDest) {
     );
 
     // noinspection JSCheckFunctionSignatures
-    let cmdResult = this.spawnCommandSync(
+    let cmdResult = this.spawnSync(
       'git',
       [
         'clone',
@@ -429,7 +429,7 @@ function generateBranding(conf, brandDest) {
         `INFO: Do a "git submodule update --init --recursive --depth=1" in '${brandDest}' directory later`
       );
       // we remove the default branding settings
-      this.spawnCommandSync('rm', ['-f', brandSettings], {
+      this.spawnSync('rm', ['-f', brandSettings], {
         cwd: this.destinationPath(),
         shell: true,
         stdio: 'ignore',
@@ -630,7 +630,7 @@ export default class extends Generator {
       this.config.set('firstRun', false);
     }
 
-    let cmdResult = this.spawnCommandSync('which', ['git'], {
+    let cmdResult = this.spawnSync('which', ['git'], {
       shell: true,
       stdio: 'ignore',
     });
@@ -1640,14 +1640,14 @@ export default class extends Generator {
             if (debug) logger(`Moving ${currentFile} to ${destFile}`);
             const useGit = conf['LA_use_git'];
             if (useGit) {
-              cmdResult = this.spawnCommandSync(
+              cmdResult = this.spawnSync(
                 'git',
                 ['mv', currentFile, destFile],
                 cmdOpts
               );
               if (debug) logger(`git mv result ${JSON.stringify(cmdResult)}`);
             } else {
-              cmdResult = this.spawnCommandSync(
+              cmdResult = this.spawnSync(
                 'mv',
                 [currentFile, destFile],
                 cmdOpts
@@ -2050,22 +2050,22 @@ export default class extends Generator {
     // this.installDependencies();
 
     if (firstRun && useGit) {
-      let cmdResult = this.spawnCommandSync('which', ['git'], cmdOpts);
+      let cmdResult = this.spawnSync('which', ['git'], cmdOpts);
 
       if (cmdResult.exitCode === 0) {
         try {
-          cmdResult = this.spawnCommandSync('git', ['status'], cmdOpts);
+          cmdResult = this.spawnSync('git', ['status'], cmdOpts);
         } catch (e) {
           if (cmdResult !== 0) {
-            cmdResult = this.spawnCommandSync('git', ['init'], cmdOpts);
+            cmdResult = this.spawnSync('git', ['init'], cmdOpts);
             if (cmdResult === 0) {
-              cmdResult = this.spawnCommandSync(
+              cmdResult = this.spawnSync(
                 'git',
                 ['add', '--all'],
                 cmdOpts
               );
               if (cmdResult === 0) {
-                this.spawnCommandSync(
+                this.spawnSync(
                   'git',
                   ['commit', '-am', '"Initial commit"'],
                   cmdOpts
