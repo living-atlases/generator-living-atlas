@@ -1,3 +1,11 @@
+<a name="v1.10.0"></a>
+
+## v1.10.0 - 2026-12-10
+
+- **Node.js 22.18 or later is required.** On an older Node.js the generator stops and says which version it found; 1.9.18 is the last release that runs on Node.js 20. The LA Toolkit image ships Node.js 22 since 1.8.0.
+- fix(deps): yeoman-generator 10 and minimatch 11, for the security advisories in simple-git (critical), cross-spawn and brace-expansion that yeoman-generator 7 pulled in. The inventories it writes do not change.
+- fix(deps): the lockfile takes every fix of `npm audit` that needs no major version.
+
 <a name="v1.9.18"></a>
 
 ## v1.9.18 - 2026-12-10
